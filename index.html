@@ -3,95 +3,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>랜덤 은혼 캐릭터</title>
+<title>당신과 운명인 은혼 캐릭터</title>
 <style>
-  body {
+  html, body {
     margin: 0;
-    min-height: 100vh;
+    height: 100%;
+    background: #fff;
+  }
+  body {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 20px;
     font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    background: #f4f1ea;
     color: #222;
+    text-align: center;
+    padding: 0 24px;
   }
-  h1 { margin: 0; font-size: 28px; }
-  p { margin: 0; color: #666; }
-  #random-link {
+  h1 {
+    margin: 0;
+    font-size: clamp(20px, 5vw, 30px);
+    font-weight: 600;
+  }
+  .dots span {
     display: inline-block;
-    padding: 14px 28px;
-    border-radius: 999px;
-    background: #c0392b;
-    color: #fff;
-    font-size: 18px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: transform .1s;
+    width: 8px;
+    height: 8px;
+    margin: 0 4px;
+    border-radius: 50%;
+    background: #bbb;
+    animation: blink 1.2s infinite ease-in-out;
   }
-  #random-link:hover { transform: scale(1.05); }
-  #picked { min-height: 1.5em; font-weight: 600; }
+  .dots span:nth-child(2) { animation-delay: .2s; }
+  .dots span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink {
+    0%, 80%, 100% { opacity: .2; transform: scale(.8); }
+    40% { opacity: 1; transform: scale(1); }
+  }
 </style>
 </head>
 <body>
-  <h1>오늘의 은혼 캐릭터는?</h1>
-  <p>누르면 랜덤 캐릭터의 나무위키 문서가 새 탭에서 열려요</p>
-
-  <a id="random-link" href="#" target="_blank" rel="noopener">랜덤 캐릭터 뽑기</a>
-  <div id="picked"></div>
+  <h1>당신과 운명인 은혼 캐릭터를 확인해보세요!</h1>
+  <div class="dots"><span></span><span></span><span></span></div>
 
 <script>
-  // 나무위키 문서 제목 그대로 적으면 됩니다.
-  // 동명이인이 있는 캐릭터는 "(은혼)"을 붙여 둠.
+  // 나무위키 문서 제목. 동명이인이 있는 캐릭터는 "(은혼)"을 붙여 둠.
   const characters = [
-    "사카타 긴토키",
-    "시무라 신파치",
-    "카구라(은혼)",
-    "사다하루(은혼)",
-    "히지카타 토시로",
-    "오키타 소고",
-    "콘도 이사오",
-    "야마자키 사가루",
-    "카츠라 코타로",
-    "엘리자베스(은혼)",
-    "타카스기 신스케",
-    "사카모토 타츠마",
-    "시무라 타에",
-    "사루토비 아야메",
-    "야규 큐베에",
-    "하세가와 타이조",
-    "츠쿠요(은혼)",
-    "카무이(은혼)",
-    "오토세(은혼)",
-    "캐서린(은혼)",
-    "타마(은혼)",
-    "히라가 겐가이",
-    "카와카미 반사이",
-    "키지마 마타코",
-    "타케치 헨페이타",
-    "오카다 니조",
-    "이토 카모타로",
-    "토쿠가와 시게시게",
-    "마츠다이라 카타쿠리코",
-    "우미보즈(은혼)",
-    "호센",
-    "아부토",
-    "무츠(은혼)",
-    "요시다 쇼요",
-    "우츠로"
+    "사카타 긴토키", "시무라 신파치", "카구라(은혼)", "사다하루(은혼)",
+    "히지카타 토시로", "오키타 소고", "콘도 이사오", "야마자키 사가루",
+    "이토 카모타로", "마츠다이라 카타쿠리코",
+    "카츠라 코타로", "엘리자베스(은혼)", "타카스기 신스케", "사카모토 타츠마",
+    "카와카미 반사이", "키지마 마타코", "타케치 헨페이타", "오카다 니조",
+    "시무라 타에", "사루토비 아야메", "야규 큐베에", "하세가와 타이조",
+    "오토세(은혼)", "캐서린(은혼)", "타마(은혼)", "히라가 겐가이",
+    "츠쿠요(은혼)", "카무이(은혼)", "우미보즈(은혼)", "호센", "아부토",
+    "무츠(은혼)", "토쿠가와 시게시게", "요시다 쇼요", "우츠로"
   ];
 
-  const link = document.getElementById("random-link");
-  const picked = document.getElementById("picked");
+  const LOADING_MS = 2500; // 로딩 시간 (밀리초). 원하면 숫자만 바꾸면 됨
 
-  link.addEventListener("click", () => {
-    const name = characters[Math.floor(Math.random() * characters.length)];
-    // /Go?q= 는 문서가 있으면 바로 그 문서로, 없으면 검색 결과로 보내줘서
-    // 제목이 조금 틀려도 깨진 링크가 되지 않음
-    link.href = "https://namu.wiki/Go?q=" + encodeURIComponent(name);
-    picked.textContent = "→ " + name.replace("(은혼)", "");
-  });
+  const name = characters[Math.floor(Math.random() * characters.length)];
+
+  setTimeout(() => {
+    // replace: 뒤로가기 눌렀을 때 다시 이 페이지로 와서 또 넘어가는 걸 막아줌
+    location.replace("https://namu.wiki/Go?q=" + encodeURIComponent(name));
+  }, LOADING_MS);
 </script>
 </body>
 </html>
