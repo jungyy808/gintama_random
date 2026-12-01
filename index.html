@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>랜덤 은혼 캐릭터</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #f4f1ea;
+    color: #222;
+  }
+  h1 { margin: 0; font-size: 28px; }
+  p { margin: 0; color: #666; }
+  #random-link {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: #c0392b;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .1s;
+  }
+  #random-link:hover { transform: scale(1.05); }
+  #picked { min-height: 1.5em; font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1>오늘의 은혼 캐릭터는?</h1>
+  <p>누르면 랜덤 캐릭터의 나무위키 문서가 새 탭에서 열려요</p>
+
+  <a id="random-link" href="#" target="_blank" rel="noopener">랜덤 캐릭터 뽑기</a>
+  <div id="picked"></div>
+
+<script>
+  // 나무위키 문서 제목 그대로 적으면 됩니다.
+  // 동명이인이 있는 캐릭터는 "(은혼)"을 붙여 둠.
+  const characters = [
+    "사카타 긴토키",
+    "시무라 신파치",
+    "카구라(은혼)",
+    "사다하루(은혼)",
+    "히지카타 토시로",
+    "오키타 소고",
+    "콘도 이사오",
+    "야마자키 사가루",
+    "카츠라 코타로",
+    "엘리자베스(은혼)",
+    "타카스기 신스케",
+    "사카모토 타츠마",
+    "시무라 타에",
+    "사루토비 아야메",
+    "야규 큐베에",
+    "하세가와 타이조",
+    "츠쿠요(은혼)",
+    "카무이(은혼)",
+    "오토세(은혼)",
+    "캐서린(은혼)",
+    "타마(은혼)",
+    "히라가 겐가이",
+    "카와카미 반사이",
+    "키지마 마타코",
+    "타케치 헨페이타",
+    "오카다 니조",
+    "이토 카모타로",
+    "토쿠가와 시게시게",
+    "마츠다이라 카타쿠리코",
+    "우미보즈(은혼)",
+    "호센",
+    "요시다 쇼요",
+    "우츠로"
+  ];
+
+  const link = document.getElementById("random-link");
+  const picked = document.getElementById("picked");
+
+  link.addEventListener("click", () => {
+    const name = characters[Math.floor(Math.random() * characters.length)];
+    // /Go?q= 는 문서가 있으면 바로 그 문서로, 없으면 검색 결과로 보내줘서
+    // 제목이 조금 틀려도 깨진 링크가 되지 않음
+    link.href = "https://namu.wiki/Go?q=" + encodeURIComponent(name);
+    picked.textContent = "→ " + name.replace("(은혼)", "");
+  });
+</script>
+</body>
+</html>
